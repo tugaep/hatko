@@ -70,7 +70,7 @@ export function demoAccounts(): DemoAccount[] {
       role: 'admin',
     },
     {
-      email: process.env.SEED_USER_EMAIL ?? 'user@hatko.local',
+      email: process.env.SEED_USER_EMAIL ?? 'user@tugrap.dev',
       password: process.env.SEED_USER_PASSWORD ?? 'your-password',
       name: 'Demo User',
       role: 'user',
