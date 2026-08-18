@@ -64,7 +64,7 @@ export async function upsertAccount(db: Db, account: DemoAccount): Promise<Upser
 export function demoAccounts(): DemoAccount[] {
   return [
     {
-      email: process.env.SEED_ADMIN_EMAIL ?? 'admin@hatko.local',
+      email: process.env.SEED_ADMIN_EMAIL ?? 'efe@tugrap.dev',
       password: process.env.SEED_ADMIN_PASSWORD ?? 'your-password',
       name: 'Demo Admin',
       role: 'admin',
