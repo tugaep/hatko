@@ -12,9 +12,9 @@ administrative dashboard for running the system, and an MCP server that exposes 
 retriever to outside clients. All three sit behind authentication, and every access
 decision is made on the server from the session's role.
 
-**Live deployment:** [hatko.tugrap.dev](https://hatko.tugrap.dev)
+The public demo is no longer running. To try hatko, [run it locally](#installation-instructions).
 
-The demo runs on 1083 articles from the [English Wikipedia](https://en.wikipedia.org),
+The demo ran on 1083 articles from the [English Wikipedia](https://en.wikipedia.org),
 retrieved through the [MediaWiki Action API](https://www.mediawiki.org/wiki/API:Main_page)
 on 24 August 2026 and converted to markdown by
 [`scripts/wiki-corpus.mjs`](scripts/wiki-corpus.mjs). Every article is Circassian in
@@ -44,7 +44,7 @@ system knows or cares that this particular corpus is about Circassians.
 | **Dependencies** | No ORM, no vector-database service, no container runtime, no build step             |
 
 ```bash
-curl -s https://hatko.tugrap.dev/health
+curl -s http://localhost:4000/health
 # {"status":"ok","indexedChunks":7541}
 ```
 
@@ -308,7 +308,7 @@ accounts from the dashboard.
 
 ## API documentation
 
-Base URL is `http://localhost:4000` locally and `https://hatko.tugrap.dev` in production. All
+Base URL is `http://localhost:4000` locally and your own domain in production. All
 requests and responses are JSON. Authentication is the session cookie in a browser, or
 `Authorization: Bearer <session token>` for scripts.
 
@@ -625,7 +625,7 @@ Full instructions, including Claude Desktop and Cursor configuration, are in
 
 | Feature            | Implementation                                                                                                                                                                                          |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Deployment         | [hatko.tugrap.dev](https://hatko.tugrap.dev). Three Node processes and Caddy on one host, TLS, systemd units, and a verification checklist in [docs/deployment.md](docs/deployment.md)                  |
+| Deployment         | Three Node processes and Caddy on one host, TLS, systemd units, and a verification checklist in [docs/deployment.md](docs/deployment.md)                                                                |
 | Encrypted API key  | An operator can rotate the credential without shell access. Encrypted at rest under a key derived from `BETTER_AUTH_SECRET`, never returned by any route, with the environment variable still supported |
 | Model selection    | Answer and rerank models chosen in the dashboard, intersected with what the provider advertises, with a warning when the rerank model changes because that is the model refusal depends on              |
 | Self-hosted models | Any OpenAI-shaped server through `OPENAI_BASE_URL`. One configuration measured 12 of 12, and two rejected models documented in [docs/self-hosted.md](docs/self-hosted.md)                               |
@@ -764,8 +764,8 @@ not been re-run against this one. See [docs/self-hosted.md](docs/self-hosted.md)
 
 ## Deployment guide
 
-Deployed at [hatko.tugrap.dev](https://hatko.tugrap.dev), behind the same sign-in as a local
-install. [docs/deployment.md](docs/deployment.md) is the full guide and carries its own
+hatko ran on a single VPS, behind the same sign-in as a local install. That deployment is no longer
+running. [docs/deployment.md](docs/deployment.md) is the full guide and carries its own
 verification checklist.
 
 Verified from outside: TLS, both OAuth discovery documents, the `401` challenge that begins a
